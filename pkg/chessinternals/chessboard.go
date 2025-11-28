@@ -11,7 +11,22 @@ type ChessBoard struct {
 
 // TODO: Initialize with default positions
 func NewChessboard() *ChessBoard {
-	return &ChessBoard{}
+	board := ChessBoard{}
+	// Initial values generated via metaprogramming with python.
+	board.Pieces[BoardIndexOf(White, Pawn)] = 0xff00
+	board.Pieces[BoardIndexOf(White, Knight)] = 0x42
+	board.Pieces[BoardIndexOf(White, Bishop)] = 0x24
+	board.Pieces[BoardIndexOf(White, Rook)] = 0x81
+	board.Pieces[BoardIndexOf(White, Queen)] = 0x10
+	board.Pieces[BoardIndexOf(White, King)] = 0x8
+
+	board.Pieces[BoardIndexOf(Black, Pawn)] = 0xff000000000000
+	board.Pieces[BoardIndexOf(Black, Knight)] = 0x4200000000000000
+	board.Pieces[BoardIndexOf(Black, Bishop)] = 0x2400000000000000
+	board.Pieces[BoardIndexOf(Black, Rook)] = 0x8100000000000000
+	board.Pieces[BoardIndexOf(Black, Queen)] = 0x1000000000000000
+	board.Pieces[BoardIndexOf(Black, King)] = 0x800000000000000
+	return &board
 }
 
 /*
